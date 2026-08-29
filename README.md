@@ -1,9 +1,9 @@
-#Relatório de Configuração, Customização e Deploy de Landing Page
+# Relatório de Configuração, Customização e Deploy de Landing Page
 **Aluno:** Giovanni Camargo Maruccio
 **Curso:**  Análise e Desenvolvimento de Sistemas
 **Instituição:** FATEC Sorocaba
 
-##1. Objetivo 
+## 1. Objetivo 
 Este documento detalha o processo de clonagem derepositório, configuração de ambiente local, customização de interface, controle de versão e deploy contínuo de uma Landing Page baseada em um template React.
 
 * **Repositório (GitHub):** [https://github.com/GMaruccio/Aula03LandingPage]
@@ -12,7 +12,7 @@ Este documento detalha o processo de clonagem derepositório, configuração de 
 
 * **Projeto em Produção (Vercel):** [https://aula03-landing-page.vercel.app/]
 
-##2. Preparação do Ambiente Local e Resolução de Conflitos
+## 2. Preparação do Ambiente Local e Resolução de Conflitos
 A atividade foi iniciada a partir da clonagem de um repositório existente. A instalação das dependências foi realizada via terminal utilizando o Node.js.
 
 Comando executado: ``npm install``
@@ -22,12 +22,12 @@ Durante a inicialização do servidor local (npm start), foi identificado um err
 
 Comando executado: ``npm install react-scripts@latest``
 
-##3. Customização da Interface
+## 3. Customização da Interface
  A principal alteração realizada focou na identidade visual da aplicação.
 
 Alteração efetuada: A paleta de cores original, que utilizava tons de vermelho e roxo como cores primárias e secundárias, foi refatorada. As variáveis de estilo foram reescritas para implementar uma nova identidade baseada em um novo tom de vermelho combinado com azul.
 
-##4. Controle de Versão e Gestão de Repositório
+## 4. Controle de Versão e Gestão de Repositório
 Como o projeto foi originado de um clone, o diretório continha todo o histórico de commits dos desenvolvedores anteriores (arquitetura legada de 2022). Para fins de organização acadêmica e autoria, o histórico foi resetado para a criação de uma nova linhagem de versionamento limpa.
 
 Os comandos executados no PowerShell foram:
@@ -44,7 +44,7 @@ Os comandos executados no PowerShell foram:
 
 ``git push -u origin main .``
 
-##5. Deploy Contínuo (CI/CD) na Vercel
+## 5. Deploy Contínuo (CI/CD) na Vercel
 A etapa final consistiu em colocar a aplicação em ambiente de produção através da plataforma Vercel, integrada diretamente ao repositório do GitHub.
 
 Para evitar que o erro de build (http_parser) ocorrido no ambiente local se repetisse nos servidores da Vercel, foi necessário realizar um ajuste prévio nas configurações de infraestrutura do deploy:
