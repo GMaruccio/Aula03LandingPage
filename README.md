@@ -1,85 +1,54 @@
-# React SaaS Template
-Remains of a SaaS business I once tried to build. Now transformed into a template for building an SaaS/admin application using React + Material-UI.
+Relatório de Configuração, Customização e Deploy de Landing Page
+Aluno: Giovanni Camargo Maruccio
+Curso:  Análise e Desenvolvimento de Sistemas
+Instituição: FATEC Sorocaba
 
-[**Check out the demo**](https://reactsaastemplate.com)
+1. Objetivo 
+Este documento detalha o processo de clonagem derepositório, configuração de ambiente local, customização de interface, controle de versão e deploy contínuo de uma Landing Page baseada em um template React.
 
-![Node.js CI](https://github.com/dunky11/react-saas-template/workflows/Node.js%20CI/badge.svg)
-[![code style: prettier](https://img.shields.io/badge/code_style-prettier-ff69b4.svg)](https://github.com/prettier/prettier)
+Repositório (GitHub): [https://github.com/GMaruccio/Aula03LandingPage]
 
-[<img src="/.github/gifs/showcase.gif">](https://reactsaastemplate.com "Go to demo website")
+Repositório Original: [https://github.com/dunky11/react-saas-template]
 
+Projeto em Produção (Vercel): [https://aula03-landing-page.vercel.app/]
 
-## Getting Started
+2. Preparação do Ambiente Local e Resolução de Conflitos
+A atividade foi iniciada a partir da clonagem de um repositório existente. A instalação das dependências foi realizada via terminal utilizando o Node.js.
 
-### Prerequisites
+Comando executado: npm install
 
-#### Node.js 12+ (versions below could work, but are not tested)
+Resolução de Conflitos:
+Durante a inicialização do servidor local (npm start), foi identificado um erro de compatibilidade de dependências (Error: No such module: http_parser). O erro ocorreu porque a versão do react-scripts utilizada no template legava funções incompatíveis com a versão atual do Node.js (v24.19.0) instalada no ambiente de desenvolvimento. O problema foi resolvido alinhando a versão do ambiente de execução (Node.js) com os requisitos do projeto.
 
-* Linux:
+Comando executado: npm install react-scripts@latest
 
-   ```
-   sudo apt install nodejs npm
-   ```
+3. Customização da Interface
+ A principal alteração realizada focou na identidade visual da aplicação.
 
-* Windows or macOS:
+Alteração efetuada: A paleta de cores original, que utilizava tons de vermelho e roxo como cores primárias e secundárias, foi refatorada. As variáveis de estilo foram reescritas para implementar uma nova identidade baseada em um novo tom de vermelho combinado com azul.
 
-   https://nodejs.org/en/
+4. Controle de Versão e Gestão de Repositório
+Como o projeto foi originado de um clone, o diretório continha todo o histórico de commits dos desenvolvedores anteriores (arquitetura legada de 2022). Para fins de organização acadêmica e autoria, o histórico foi resetado para a criação de uma nova linhagem de versionamento limpa.
 
-### Installing
+Os comandos executados no PowerShell foram:
 
-1. Clone the repository
+Remove-Item -Recurse -Force .git (Exclusão da árvore de versionamento antiga).
 
-   ```
-   git clone https://github.com/dunky11/react-saas-template
-   ```
-2. Install dependencies, this can take a minute
+git init (Inicialização de um repositório limpo, sem histórico de commits antigos).
 
-   ```
-   cd react-saas-template
-   npm install
-   ```
-3. Start the local server
+git add . 
 
-   ```
-   npm start
-   ```
+git commit 
 
-Your browser should now open and show the app. Otherwise open http://localhost:3000/ in your browser. Editing files will automatically refresh the page.
+git branch -M main e git remote add origin https://github.com/GMaruccio/Aula03LandingPage (Definição da branch principal e vínculo com o repositório remoto).
 
-### What to do next?
+git push -u origin main .
 
-If you are new to React, you should watch a [basic React tutorial](https://www.youtube.com/results?search_query=react+tutorial) first.
+5. Deploy Contínuo (CI/CD) na Vercel
+A etapa final consistiu em colocar a aplicação em ambiente de produção através da plataforma Vercel, integrada diretamente ao repositório do GitHub.
 
-If you know React, then most of the information you need is in the [Material-UI documentation](https://material-ui.com/getting-started/usage/).
+Para evitar que o erro de build (http_parser) ocorrido no ambiente local se repetisse nos servidores da Vercel, foi necessário realizar um ajuste prévio nas configurações de infraestrutura do deploy:
 
-You can go into [src/theme.js](/src/theme.js) and change the primary and secondary color codes at the top of the script to the values you like and some magic will happen.
+Em Settings > General, a versão do Node.js foi fixada em 18.x para garantir total compatibilidade com os scripts de build do projeto.
 
-## Deployment
-
-If you are satisfied with the state of your website you can run:
-
-```
-npm run build 
-```
-
-It will create a folder named build with your compiled project inside. After that copy its content into your webroot and you are ready to go.
-
-## Built With
-
-* [Create-React-App](https://github.com/facebook/create-react-app) - Used to bootstrap the development
-* [Material-UI](https://github.com/mui-org/material-ui) - Material Design components
-* [React-Router](https://github.com/ReactTraining/react-router) - Routing of the app
-* [Pace](https://github.com/HubSpot/pace) - Loading bar at the top
-* [Emoji-Mart](https://github.com/missive/emoji-mart) - Picker for the emojis
-* [React-Dropzone](https://github.com/react-dropzone/react-dropzone) - File drop component for uploads
-* [Recharts](https://github.com/recharts/recharts) - Charting library I used for the statistics
-* [Aos](https://github.com/michalsnik/aos) - Animations based on viewport
-* [React-Cropper](https://github.com/roadmanfong/react-cropper) - Cropper for the image uploads
-* [React-Stripe-js](https://github.com/stripe/react-stripe-js) - Stripes payment elements
-
-## Contribute
-Show your support by ⭐ the project. Pull requests are always welcome.
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE.md](https://github.com/dunky11/react-saas-template/blob/master/LICENSE) file for details.
+Após essa configuração, o processo de Build e Deployment ocorreu com sucesso.
